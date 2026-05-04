@@ -1,0 +1,84 @@
+banquemusique.java
+import java.util.NoSuchElementException ;
+import java.io.PrintStream ;
+
+public class BanqueMusique {
+  
+   public static class Sound{
+
+      final String contenu ;
+
+      Sound(String c) {contenu = c ; }
+      
+      @Override
+      public String toString(){
+         return "Sound with content :" + contenu ;
+      }
+
+      public void play(PrintStream out){
+         out.print(this.toString());
+      }
+
+   }
+   
+   
+   private BanqueMusique(){}
+   
+   
+   /** Get music files based on their index.
+       
+       @exception Forbidden The requested file is not available in the country.
+       
+       @exception NoSuchElementException The requested file does not exist.
+   */
+   
+   public static Sound getFile(int i) throws Forbidden {
+      
+      if (i==4) throw new Forbidden() ;
+      if (i>10) throw new NoSuchElementException() ;
+      
+      return new Sound (Integer.toString(i)) ;
+   }
+   
+   static final String messagePub = "Devenez membre Premium, c'est mieux !" ;
+   
+   public static Sound ajoutePublicite(Sound s){
+      return new Sound (messagePub + " " +  s.contenu) ;
+   }
+   
+} 
+cartebancaire.java
+/* Pour les accents : javadoc -public -charset utf8 CarteBancaire.java */
+
+public class CarteBancaire{
+
+    int numero;
+    int date;
+    int pictogramme;
+
+    public CarteBancaire(int numero, int date, int pictogramme){
+	this.numero = numero ;
+	this.date = date ;
+	this.pictogramme = pictogramme ;
+    }
+
+    /** Déclenche un paiement sur cette carte.
+	@return Le booléen renvoyé indique si la transaction a réussi ou échoué.
+    */
+    public boolean paye(int montant){
+       if (montant > 0 && montant < 500){
+          System.out.println ("Carte numero " + this.numero + " : debit " + montant +".") ;
+          return true ; 
+       }
+       else return false ;
+    }
+
+}
+forbidden.java
+public class Forbidden extends Exception{}
+
+
+
+	
+	
+
